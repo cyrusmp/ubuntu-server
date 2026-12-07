@@ -9,7 +9,7 @@ cat <<EOF | sudo tee /etc/ssh/sshd_config.d/company.conf
 PubkeyAuthentication yes
 PasswordAuthentication yes
 PermitRootLogin no
-AllowGroups employees admins
+AllowGroups admins developers finance hr
 EOF
 
 #Configure firewall
