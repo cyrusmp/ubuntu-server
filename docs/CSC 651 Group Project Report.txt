@@ -1,0 +1,120 @@
+﻿Ubuntu Server For A Medium-Sized Company
+Executive Summary:
+This project demonstrates the deployment and administration of an Ubuntu Server environment for a medium sized company. The system provides centralized user management, secure remote access through SSH, firewall protection, group-based access control, and shared storage resources. Administrative automation was implemented through Bash scripting and maintained using GitHub for version control. The completed system allows multiple users to securely access and administer the server while following standard security practices.
+Core Concepts:
+The core concept for this project is Linux server administration using Ubuntu Server as a centralized platform for company operations. A system administrator is responsible for installing, configuring, securing, and maintaining server infrastructure. The server provides user account management, group-based access control, remote administration through SSH, firewall protection through UFW, shared file storage, and system monitoring and maintenance. This project demonstrates how a server can be configured to support multiple employees while maintaining security and administrative control.
+Conceptual Design:
+1. The server configuration includes:
+* Ubuntu Linux server
+* Server hostname: company-server
+* OpenSSH for remote administration
+* UFW firewall
+* Administrator and employee accounts
+Administrator and department-based user accounts
+Separate department groups for Developers, Finance, and HR
+Shared company directory with department-specific folders:
+* /srv/company-data/Developers
+* /srv/company-data/Finance
+* /srv/company-data/HR
+2. Files Included
+* README.md: Describes the Ubuntu server provisioning project.
+* scripts/initial_server_setup.sh: Automates the initial server configuration.
+3. Requirements
+Before running the script, make sure you have:
+* An Ubuntu server or virtual machine
+* Sudo access
+* Internet access
+* The setup script copied to the server
+* The server IP address
+* Team members’ SSH public keys, if key-based login will be used
+4. Running the Setup Script
+Use the following commands:
+cd ubuntu-server-main
+chmod +x scripts/initial_server_setup.sh
+sudo ./scripts/initial_server_setup.sh
+At the end, the script displays the hostname, IP address, SSH status, firewall status, shared-directory permissions, and created user accounts.
+5. What the Script Does
+1. Sets the hostname to company-server.
+2. Updates Ubuntu packages using apt update and apt upgrade.
+3. Installs administration tools, including OpenSSH, UFW, curl, wget, git, net-tools, htop, and vim.
+4. Enables and starts the SSH service.
+5. Allows OpenSSH through the firewall and enables UFW.
+6. Creates the admins, developers, finance, and hr groups.
+7. Creates an administrator account and assigns users to department groups.
+8. Creates separate folders for Developers, Finance, and HR.
+9. Assigns each department folder to its corresponding department group.
+10. Applies group-based permissions using permission mode 2770.
+11. Configures SSH security settings.
+12. Creates SSH directories and authorized_keys files.
+13. Displays a server summary after configuration is complete.
+6. User Accounts and Permissions
+The script creates the following accounts:
+* Cyrus: Administrator account and member of the admins and sudo groups.
+* Jonas: Developer account and member of the developers group.
+* Jeanluca: Employee account and member of the Finance group.
+* Muhammad: Employee account and member of the HR group.
+The shared directory is configured with the following permissions:
+/srv/company-data/Developers
+/srv/company-data/Finance
+/srv/company-data/HR
+Each department folder is owned by root and its corresponding department group. The folders use permission mode 2770, which allows group members to access and modify files while preserving the department group ownership of newly created files.
+7. SSH and Firewall Configuration
+The script creates the following SSH configuration:
+PubkeyAuthentication yes
+PasswordAuthentication yes
+PermitRootLogin no
+AllowGroups employees admins
+Root login is disabled. Only users who belong to the employees or admins groups are allowed to connect through SSH. UFW is enabled, and OpenSSH is allowed so administrators can remotely connect to the server.
+8. Verification and Testing
+After running the script, use these commands to verify the configuration:
+hostname
+hostname -I
+systemctl is-active ssh
+sudo ufw status
+ls -ld /srv/company-data
+getent passwd | awk -F: '$3 >= 1000 {print $1}'
+getent group admins employees developers finance hr
+ls -ld /srv/company-data/*
+These commands verify that the department groups exist and that each department folder has the correct ownership and permissions.
+Test SSH access from another computer:
+ssh cyrus@<server-ip>
+ssh jonas@<server-ip>
+ssh jeanluca@<server-ip>
+ssh muhammad@<server-ip>
+Replace <server-ip> with the actual IP address of the server.
+Testing should confirm that:
+* The SSH service is active.
+* The firewall is enabled.
+* The expected users exist.
+* The shared directory has the correct ownership and permissions.
+* Authorized users can connect.
+* Root SSH login is rejected.
+* Users outside the allowed groups cannot connect.
+9. Limitations and Follow Up Work
+The current script creates the basic server configuration, but additional work is needed before production use.
+* SSH public keys have not yet been added to the authorized_keys files.
+* The script enables password authentication but does not set passwords for the created accounts.
+* Automatic security updates are not configured.
+* Backups, monitoring, and logging are not configured.
+* A static IP address is not configured.
+* The script should be tested on a virtual machine before being used on a production server.
+* Some errors from user and group creation are hidden, which may make troubleshooting more difficult.
+10. Recommended Next Steps
+1. Add each teammate’s approved public SSH key to the appropriate authorized_keys file.
+2. Decide whether the server should use SSH keys only.
+3. Disable password authentication after SSH keys are tested.
+4. Set secure passwords if password authentication remains enabled.
+5. Test administrator, employee, and unauthorized-user access.
+6. Document the server IP address and account responsibilities.
+7. Add backups, monitoring, logging, and automatic security updates.
+8. Test access using users from each department to confirm that Developers, Finance, and HR users can access the correct folders and that unauthorized users are denied access.
+
+
+
+References:
+Ubundu documentation: https://ubuntu.com/server/docs
+OpenSSH documentation: https://www.openssh.com/manual.html
+Ubuntu UFW documentation: https://help.ubuntu.com/community/UFW
+Git documentation: https://git-scm.com/doc
+Linux manual pages: https://man7.org/linux/man-pages/
+VMware documentation: https://docs.vmware.com
