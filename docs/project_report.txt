@@ -1,0 +1,87 @@
+Executive Summary:
+This project demonstrates the deployment and administration of an Ubuntu Server environment for a medium sized company.
+The system provides centralized user management, secure remote access through SSH, firewall protection, group-based access control,
+and shared storage resources. Administrative automation was implemented through Bash scripting and maintained using GitHub for
+version control. The completed system allows multiple users to securely access and administer the server while following
+standard security practices.
+
+Core Concept:
+The core concept for this project is Linux server administration using Ubuntu Server as a centralized platform for company operations.
+A system administrator is responsible for installing, configuring, securing, and maintaining server infrastructure.
+The server provides user account management, group-based access control, remote administration through SSH, firewall protection
+through UFW, shared file storage, and system monitoring and maintenance. This project demonstrates how a server can be configured to
+support multiple employees while maintaining security and administrative control.
+
+Conceptual Design:
+Hardware and Virtualization:
+- VMware Virtual Machine
+- Ubuntu server Operating system
+Software Components:
+- Ubuntu Server
+- OpenSSH Server
+- UFW firewall
+- Git
+- Curl
+- Wget
+- Net-Tools
+- Htop
+- Vim
+
+User Structure:
+- Administrators: Cyrus
+  Privileges: Admin access, sudo privileges, SSH access, group management
+
+- Employees: Jonas, Jeanluca, Muhammad
+  Privileges: SSH access, access to shared company resources, no admin permissions
+
+- Shared Resources: company directory at /srv/company-data
+  Permissions: 770, access is limited to authorized users belonging to approved groups
+
+Security Strategy:
+Remote access is provided through OpenSSH. Security policies include root login disabled, publid key authentication enabled, authorized user 
+groups restricted. Ubuntu firewall is enabled ensuring authorized traffic is allowed and unauthorized traffic is blocked by default. Permissions
+are enforced through Linux ownership and permission settings. Shared company files and SSH directories are protected using Linux permissions 770
+while authorized key files are protected using 600.
+
+Step-By-Step Implementation Guide:
+Step 1: Install Ubuntu server within VMware
+    Verify installation with hostnamectl
+Step 2: Clone project repository
+    git clone <repo-url>
+    cd ubuntu-server
+Step 3: Make script executable
+    chmod +x server_setup.sh
+Step 4: Execute configuration script:
+Step 5: Create user passwords
+    sudo passwd <username>
+Step 6: Generate SSH keys
+    Each team member generates a key pair
+    ssh-keygen -t ed25519
+    Obtain the public key generated
+    cat ~/.ssh/id_ed25519.pub
+Step 7: Configure SSH keys
+    Install public keys
+    /home/<username>/.ssh/authorized_keys
+    Verify permissions
+    chmod 700 ~/.ssh
+    chmod 600 ~/.ssh/authorized_keys
+Step 8: Connect remotely
+    Determine server IP
+    hostname -I 
+    Connect through SSH
+    ssh username@server-ip 
+Step 9: Verify services
+    Verify SSH
+    systemctl status ssh
+    verify firewall
+    sudo ufw status
+    verify users
+    getend passwd | awk -F: '$3 >= 1000 {print $1}'
+
+References:
+Ubundu documentation: https://ubuntu.com/server/docs
+OpenSSH documentation: https://www.openssh.com/manual.html
+Ubuntu UFW documentation: https://help.ubuntu.com/community/UFW
+Git documentation: https://git-scm.com/doc
+Linux manual pages: https://man7.org/linux/man-pages/
+VMware documentation: https://docs.vmware.com
